@@ -10,7 +10,7 @@ const navLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0a111c] text-white">
+    <footer className="bg-navy-950 text-white">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 py-16">
         <div className="grid md:grid-cols-3 gap-12">
           {/* Brand */}
@@ -30,7 +30,7 @@ export default function Footer() {
 
           {/* Navigation */}
           <div>
-            <h4 className="text-sm font-bold tracking-widest uppercase text-[#c9a84c] mb-5">
+            <h4 className="text-sm font-bold tracking-widest uppercase text-gold-500 mb-5">
               Nawigacja
             </h4>
             <ul className="flex flex-col gap-3">
@@ -38,7 +38,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-[#8ca3bc] text-sm hover:text-[#c9a84c] transition-colors"
+                    className="text-[#8ca3bc] text-sm hover:text-gold-500 transition-colors"
                   >
                     {link.label}
                   </a>
@@ -49,17 +49,17 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="text-sm font-bold tracking-widest uppercase text-[#c9a84c] mb-5">
+            <h4 className="text-sm font-bold tracking-widest uppercase text-gold-500 mb-5">
               Kontakt
             </h4>
             <ul className="flex flex-col gap-3 text-[#8ca3bc] text-sm">
               <li>
-                <a href="tel:+48000000000" className="hover:text-[#c9a84c] transition-colors">
+                <a href="tel:+48000000000" className="hover:text-gold-500 transition-colors">
                   +48 000 000 000
                 </a>
               </li>
               <li>
-                <a href="mailto:kontakt@kancelaria-ms.pl" className="hover:text-[#c9a84c] transition-colors">
+                <a href="mailto:kontakt@kancelaria-ms.pl" className="hover:text-gold-500 transition-colors">
                   kontakt@kancelaria-ms.pl
                 </a>
               </li>
@@ -79,7 +79,7 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} Kancelaria Radcy Prawnego Marzena Stanikowska. Wszelkie prawa zastrzeżone.
           </p>
           <div className="flex items-center gap-3">
-            <a href="#" className="hover:text-[#c9a84c] transition-colors">Polityka prywatności</a>
+            <a href="#" className="hover:text-gold-500 transition-colors">Polityka prywatności</a>
           </div>
         </div>
       </div>

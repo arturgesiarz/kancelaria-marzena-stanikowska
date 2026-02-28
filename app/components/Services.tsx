@@ -33,10 +33,10 @@ export default function Services() {
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         {/* Header */}
         <div className="text-center mb-16">
-          <p className="text-[#c9a84c] text-sm font-semibold tracking-widest uppercase mb-3">
+          <p className="text-gold-500 text-sm font-semibold tracking-widest uppercase mb-3">
             Co oferujemy
           </p>
-          <h2 className="text-3xl lg:text-4xl font-extrabold text-[#0d1a2a] mb-4">
+          <h2 className="text-3xl lg:text-4xl font-extrabold text-navy-900 mb-4">
             Zakres usług
           </h2>
           <p className="text-[#4a5568] max-w-xl mx-auto leading-relaxed">
@@ -50,10 +50,10 @@ export default function Services() {
           {services.map((service) => (
             <div
               key={service.title}
-              className="group flex gap-6 bg-[#faf9f6] rounded-xl p-6 border border-[#e8e4d9] hover:border-[#c9a84c]/40 hover:shadow-md transition-all duration-300"
+              className="group flex gap-6 bg-cream-50 rounded-xl p-6 border border-[#e8e4d9] hover:border-gold-500/40 hover:shadow-md transition-all duration-300"
             >
               {/* Image */}
-              <div className="flex-shrink-0 w-28 h-28 rounded-lg overflow-hidden">
+              <div className="shrink-0 w-28 h-28 rounded-lg overflow-hidden">
                 <Image
                   src={service.image}
                   alt={service.title}
@@ -64,7 +64,7 @@ export default function Services() {
               </div>
               {/* Text */}
               <div className="flex flex-col justify-center">
-                <h3 className="text-lg font-bold text-[#0d1a2a] mb-2 group-hover:text-[#c9a84c] transition-colors">
+                <h3 className="text-lg font-bold text-navy-900 mb-2 group-hover:text-gold-500 transition-colors">
                   {service.title}
                 </h3>
                 <p className="text-sm text-[#4a5568] leading-relaxed">

@@ -36,7 +36,7 @@ function StarRating({ rating }: { rating: number }) {
       {[1, 2, 3, 4, 5].map((star) => (
         <svg
           key={star}
-          className={`w-4 h-4 ${star <= rating ? "text-[#c9a84c]" : "text-[#d1c9b4]"}`}
+          className={`w-4 h-4 ${star <= rating ? "text-gold-500" : "text-[#d1c9b4]"}`}
           fill="currentColor"
           viewBox="0 0 20 20"
         >
@@ -71,11 +71,11 @@ export default function Testimonials() {
   }, [maxStart]);
 
   return (
-    <section id="opinie" className="py-24 bg-[#0d1a2a]">
+    <section id="opinie" className="py-24 bg-navy-900">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         {/* Header */}
         <div className="text-center mb-16">
-          <p className="text-[#c9a84c] text-sm font-semibold tracking-widest uppercase mb-3">
+          <p className="text-gold-500 text-sm font-semibold tracking-widest uppercase mb-3">
             Co mówią Klienci
           </p>
           <h2 className="text-3xl lg:text-4xl font-extrabold text-white mb-4 leading-tight">
@@ -98,15 +98,15 @@ export default function Testimonials() {
             {testimonials.map((t, i) => (
               <div
                 key={i}
-                className="flex-shrink-0 w-full md:w-[calc((100%-32px)/2)] lg:w-[calc((100%-64px)/3)] bg-[#132238] border border-white/10 rounded-xl p-7 flex flex-col gap-4"
+                className="shrink-0 w-full md:w-[calc((100%-32px)/2)] lg:w-[calc((100%-64px)/3)] bg-navy-800 border border-white/10 rounded-xl p-7 flex flex-col gap-4"
               >
                 <StarRating rating={t.rating} />
                 <p className="text-[#c0ccd8] text-sm leading-relaxed flex-1">
                   &ldquo;{t.text}&rdquo;
                 </p>
                 <div className="flex items-center gap-3 pt-3 border-t border-white/10">
-                  <div className="w-10 h-10 rounded-full bg-[#c9a84c]/20 flex items-center justify-center flex-shrink-0">
-                    <span className="text-[#c9a84c] font-bold text-sm">
+                  <div className="w-10 h-10 rounded-full bg-gold-500/20 flex items-center justify-center shrink-0">
+                    <span className="text-gold-500 font-bold text-sm">
                       {t.name.charAt(0)}
                     </span>
                   </div>
@@ -130,7 +130,7 @@ export default function Testimonials() {
                 onClick={() => setActive(i)}
                 className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                   i === active
-                    ? "w-6 bg-[#c9a84c]"
+                    ? "w-6 bg-gold-500"
                     : "w-2 bg-white/25 hover:bg-white/40"
                 }`}
                 aria-label={`Opinia ${i + 1}`}
@@ -143,7 +143,7 @@ export default function Testimonials() {
             <button
               onClick={prev}
               disabled={active === 0}
-              className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:border-[#c9a84c] hover:text-[#c9a84c] disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:border-gold-500 hover:text-gold-500 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -152,7 +152,7 @@ export default function Testimonials() {
             <button
               onClick={next}
               disabled={active === maxStart}
-              className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:border-[#c9a84c] hover:text-[#c9a84c] disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:border-gold-500 hover:text-gold-500 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />

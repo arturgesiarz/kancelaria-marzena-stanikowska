@@ -42,12 +42,12 @@ function StatItem({
 }) {
   const count = useCountUp(value, 1800, started);
   return (
-    <div className="flex flex-col items-center lg:items-start gap-1 px-6 py-4">
-      <span className="text-3xl lg:text-4xl font-bold text-[#0d1a2a]">
+    <div className="flex flex-col items-center lg:items-start gap-0.5 px-4 py-3 lg:px-5 lg:py-3">
+      <span className="text-2xl lg:text-3xl font-bold text-navy-900">
         {count}
-        <span className="text-[#c9a84c]">{suffix}</span>
+        <span className="text-gold-500">{suffix}</span>
       </span>
-      <span className="text-xs lg:text-sm text-[#4a5568] font-medium text-center lg:text-left leading-snug max-w-[140px]">
+      <span className="text-[11px] lg:text-xs text-[#4a5568] font-medium text-center lg:text-left leading-snug max-w-[120px]">
         {label}
       </span>
     </div>
@@ -74,9 +74,9 @@ export default function Hero() {
 
   return (
     <section className="relative">
-      {/* Hero image */}
+      {/* Hero image — StatsBar overlaps this area from below */}
       <div
-        className="relative min-h-screen flex items-center"
+        className="relative min-h-screen flex items-center justify-end"
         style={{
           backgroundImage: "url('/hero.jpg')",
           backgroundSize: "cover",
@@ -84,18 +84,18 @@ export default function Hero() {
         }}
       >
         {/* Dark overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0d1a2a]/85 via-[#0d1a2a]/60 to-[#0d1a2a]/30" />
+        <div className="absolute inset-0 bg-linear-to-r from-navy-900/85 via-navy-900/60 to-navy-900/30" />
 
-        {/* Content */}
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 pt-24 pb-48">
+        {/* Content — right-aligned, compact text */}
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-10 pt-24 pb-32 flex justify-end">
           <div className="max-w-xl lg:max-w-2xl">
-            <p className="text-[#c9a84c] text-sm font-semibold tracking-widest uppercase mb-4">
+            <p className="text-gold-500 text-sm font-semibold tracking-widest uppercase mb-3">
               Kancelaria Radcy Prawnego
             </p>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight mb-6">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-normal text-white leading-tight tracking-tight mb-5">
               PROFESJONALIZM I ZAANGAŻOWANIE W KAŻDĄ SPRAWĘ
             </h1>
-            <p className="text-[#c8c2b4] text-base lg:text-lg leading-relaxed mb-10 max-w-lg">
+            <p className="text-[#c8c2b4] text-base lg:text-lg leading-relaxed mb-8">
               Zapewniamy kompleksową obsługę prawną z wieloletnim doświadczeniem.
               Każda sprawa traktowana jest indywidualnie z pełnym zaangażowaniem
               i najwyższą starannością.
@@ -110,31 +110,31 @@ export default function Hero() {
                     window.scrollTo({ top, behavior: "smooth" });
                   }
                 }}
-                className="bg-[#c9a84c] hover:bg-[#d4b568] text-[#0d1a2a] font-semibold px-7 py-3.5 rounded-md transition-colors duration-200 cursor-pointer text-sm"
+                className="bg-gold-500 hover:bg-gold-400 text-navy-900 font-semibold px-6 py-3 rounded-md transition-colors duration-200 cursor-pointer text-sm"
               >
                 Więcej informacji
               </button>
               <a
                 href="tel:+48000000000"
-                className="border border-white/40 hover:border-[#c9a84c] text-white hover:text-[#c9a84c] font-semibold px-7 py-3.5 rounded-md transition-colors duration-200 text-sm"
+                className="border border-white/40 hover:border-gold-500 text-white hover:text-gold-500 font-semibold px-6 py-3 rounded-md transition-colors duration-200 text-sm"
               >
                 +48 000 000 000
               </a>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Stats bar */}
-      <div
-        ref={statsRef}
-        className="bg-white shadow-xl border-t-4 border-[#c9a84c]"
-      >
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-[#e8e4d9]">
-            {stats.map((stat) => (
-              <StatItem key={stat.label} {...stat} started={statsStarted} />
-            ))}
+        {/* StatsBar — overlaps bottom edge of hero, centered, reduced width */}
+        <div className="absolute bottom-0 left-0 right-0 z-20 flex justify-center px-4 sm:px-6">
+          <div
+            ref={statsRef}
+            className="w-full max-w-4xl bg-(--color-cream-50) rounded-t-2xl shadow-[0_-4px_20px_rgba(0,0,0,0.08)] border border-b-0 border-[#e8e4d9]"
+          >
+            <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-[#e8e4d9]">
+              {stats.map((stat) => (
+                <StatItem key={stat.label} {...stat} started={statsStarted} />
+              ))}
+            </div>
           </div>
         </div>
       </div>

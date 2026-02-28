@@ -63,14 +63,14 @@ const features = [
 
 export default function WhyUs() {
   return (
-    <section id="dlaczego-my" className="py-24 bg-[#faf9f6]">
+    <section id="dlaczego-my" className="py-24 bg-cream-50">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         {/* Header */}
         <div className="mb-16">
-          <p className="text-[#c9a84c] text-sm font-semibold tracking-widest uppercase mb-3">
+          <p className="text-gold-500 text-sm font-semibold tracking-widest uppercase mb-3">
             Nasze atuty
           </p>
-          <h2 className="text-3xl lg:text-4xl font-extrabold text-[#0d1a2a] mb-4">
+          <h2 className="text-3xl lg:text-4xl font-extrabold text-navy-900 mb-4">
             Dlaczego warto wybrać naszą kancelarię?
           </h2>
           <p className="text-[#4a5568] max-w-xl leading-relaxed">
@@ -84,12 +84,12 @@ export default function WhyUs() {
           {features.map((feature) => (
             <div
               key={feature.title}
-              className="bg-white rounded-xl p-6 border border-[#e8e4d9] hover:border-[#c9a84c]/40 hover:shadow-md transition-all duration-300 group"
+              className="bg-white rounded-xl p-6 border border-[#e8e4d9] hover:border-gold-500/40 hover:shadow-md transition-all duration-300 group"
             >
-              <div className="w-12 h-12 rounded-lg bg-[#c9a84c]/10 flex items-center justify-center text-[#c9a84c] mb-4 group-hover:bg-[#c9a84c] group-hover:text-white transition-all duration-300">
+              <div className="w-12 h-12 rounded-lg bg-gold-500/10 flex items-center justify-center text-gold-500 mb-4 group-hover:bg-gold-500 group-hover:text-white transition-all duration-300">
                 {feature.icon}
               </div>
-              <h3 className="text-base font-bold text-[#0d1a2a] mb-2">
+              <h3 className="text-base font-bold text-navy-900 mb-2">
                 {feature.title}
               </h3>
               <p className="text-sm text-[#4a5568] leading-relaxed">

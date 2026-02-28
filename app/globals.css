@@ -15,12 +15,6 @@
   --color-cream-100: #f3f1eb;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
 html {
   scroll-behavior: smooth;
 }
