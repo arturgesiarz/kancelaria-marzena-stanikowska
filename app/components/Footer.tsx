@@ -8,14 +8,14 @@ export default function Footer() {
   return (
     <footer className="bg-navy-950 text-white">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 py-16">
-        <div className="grid md:grid-cols-3 gap-12">
+        <div className="grid md:grid-cols-[2fr_1fr_1.5fr] gap-12">
           {/* Brand */}
           <div className="flex flex-col gap-5">
             <div className="flex items-center gap-3">
               <LogoBrand />
             </div>
 
-            <p className="text-[#8ca3bc] text-sm leading-relaxed">
+            <p className="text-[#8ca3bc] text-sm leading-relaxed max-w-xs">
               {footer.description}
             </p>
           </div>
