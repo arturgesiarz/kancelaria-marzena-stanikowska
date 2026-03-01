@@ -79,7 +79,6 @@ export default function Contact() {
             <div className="mt-auto pt-6 border-t border-white/10">
               <p className="text-[#8ca3bc] text-xs mb-3">{c.labels.hours}</p>
               <p className="text-white text-sm">{contact.hours.weekdays}</p>
-              <p className="text-white text-sm">{contact.hours.saturday}</p>
             </div>
           </div>
 
