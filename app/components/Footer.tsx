@@ -10,22 +10,21 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-6 lg:px-10 py-16">
         <div className="grid md:grid-cols-[2fr_1fr_1.5fr] gap-12">
           {/* Brand */}
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col items-center md:items-start gap-5">
             <div className="flex items-center gap-3">
               <LogoBrand />
             </div>
-
-            <p className="text-[#8ca3bc] text-sm leading-relaxed max-w-xs">
+            <p className="text-[#8ca3bc] text-sm leading-relaxed max-w-xs text-center md:text-left">
               {footer.description}
             </p>
           </div>
 
           {/* Navigation */}
-          <div>
+          <div className="flex flex-col items-center md:items-start">
             <h4 className="text-sm font-bold tracking-widest uppercase text-gold-500 mb-5">
               {footer.navHeading}
             </h4>
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col items-center md:items-start gap-3">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <a
@@ -40,11 +39,11 @@ export default function Footer() {
           </div>
 
           {/* Contact */}
-          <div>
+          <div className="flex flex-col items-center md:items-start">
             <h4 className="text-sm font-bold tracking-widest uppercase text-gold-500 mb-5">
               {footer.contactHeading}
             </h4>
-            <ul className="flex flex-col gap-3 text-[#8ca3bc] text-sm">
+            <ul className="flex flex-col items-center md:items-start gap-3 text-[#8ca3bc] text-sm">
               <li>
                 <a href={contact.phoneHref} className="hover:text-gold-500 transition-colors">
                   {contact.phone}
@@ -55,16 +54,16 @@ export default function Footer() {
                   {contact.email}
                 </a>
               </li>
-              <li className="leading-relaxed">
-                  <a
-                      href={contact.address.mapsHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hover:text-gold-500 transition-colors"
-                  >
-                    {contact.address.street}<br />
-                    {contact.address.city}
-                  </a>
+              <li className="leading-relaxed text-center md:text-left">
+                <a
+                  href={contact.address.mapsHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-gold-500 transition-colors"
+                >
+                  {contact.address.street}<br />
+                  {contact.address.city}
+                </a>
               </li>
             </ul>
           </div>
