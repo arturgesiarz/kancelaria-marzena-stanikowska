@@ -1,4 +1,7 @@
+"use client";
+
 import { content } from "@/app/lib/content";
+import { useRevealOnScroll } from "@/app/lib/hooks/useRevealOnScroll";
 
 const { whyUs } = content;
 
@@ -13,6 +16,8 @@ const featureIcons = [
 ];
 
 export default function WhyUs() {
+  const { ref: gridRef, visible } = useRevealOnScroll();
+
   return (
     <section id="dlaczego-my" className="py-24 bg-cream-50">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
@@ -30,11 +35,14 @@ export default function WhyUs() {
         </div>
 
         {/* Features grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div ref={gridRef} className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {whyUs.features.map((feature, i) => (
             <div
               key={feature.title}
-              className="bg-white rounded-xl p-6 border border-[#e8e4d9] hover:border-gold-500/40 hover:shadow-md transition-all duration-300 group"
+              style={{ transitionDelay: visible ? `${i * 100}ms` : "0ms" }}
+              className={`bg-white rounded-xl p-6 border border-[#e8e4d9] hover:border-gold-500/40 hover:shadow-md transition-all duration-500 group ${
+                visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+              }`}
             >
               <div className="w-12 h-12 rounded-lg bg-gold-500/10 flex items-center justify-center text-gold-500 mb-4 group-hover:bg-gold-500 group-hover:text-white transition-all duration-300">
                 <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>

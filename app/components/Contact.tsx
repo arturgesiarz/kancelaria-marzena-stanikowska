@@ -23,7 +23,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="kontakt" className="py-28 lg:py-36 bg-white">
+    <section id="kontakt" className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-8 sm:px-10 lg:px-12 xl:px-16">
         {/* Header */}
         <div className="text-center mb-16">

@@ -1,30 +1,14 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import LogoBrand from "./ui/LogoBrand";
 import { contact, navLinks } from "@/app/lib/siteConfig";
 import { content } from "@/app/lib/content";
+import { useScrollDirection } from "@/app/lib/hooks/useScrollDirection";
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
+  const { scrolled, hidden } = useScrollDirection();
   const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    let lastY = window.scrollY;
-    const onScroll = () => {
-      const currentY = window.scrollY;
-      setScrolled(currentY > 20);
-      if (currentY > lastY && currentY > 80) {
-        setHidden(true);
-      } else {
-        setHidden(false);
-      }
-      lastY = currentY;
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const handleLinkClick = (href: string) => {
     setMenuOpen(false);

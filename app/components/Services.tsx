@@ -1,9 +1,14 @@
+"use client";
+
 import Image from "next/image";
 import { content } from "@/app/lib/content";
+import { useRevealOnScroll } from "@/app/lib/hooks/useRevealOnScroll";
 
 const { services } = content;
 
 export default function Services() {
+  const { ref: gridRef, visible } = useRevealOnScroll();
+
   return (
     <section id="zakres-uslug" className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
@@ -21,11 +26,14 @@ export default function Services() {
         </div>
 
         {/* Service cards */}
-        <div className="grid md:grid-cols-2 gap-8">
-          {services.items.map((service) => (
+        <div ref={gridRef} className="grid md:grid-cols-2 gap-8">
+          {services.items.map((service, i) => (
             <div
               key={service.title}
-              className="group flex gap-6 bg-cream-50 rounded-xl p-6 border border-[#e8e4d9] hover:border-gold-500/40 hover:shadow-md transition-all duration-300"
+              style={{ transitionDelay: visible ? `${i * 150}ms` : "0ms" }}
+              className={`group flex gap-6 bg-cream-50 rounded-xl p-6 border border-[#e8e4d9] hover:border-gold-500/40 hover:shadow-md transition-all duration-500 ${
+                visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+              }`}
             >
               {/* Image */}
               <div className="shrink-0 w-28 h-28 rounded-lg overflow-hidden">
