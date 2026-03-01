@@ -39,7 +39,7 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
 
       <div className="flex-1">
         <p className="text-[#c0ccd8] text-sm leading-relaxed">
-          &ldquo;{displayText}&rdquo;
+          {displayText}
         </p>
         {isLong && (
           <button
