@@ -1,27 +1,10 @@
-"use client";
-
-import { useState } from "react";
 import { contact } from "@/app/lib/siteConfig";
 import { content } from "@/app/lib/content";
+import ContactForm from "./ui/ContactForm";
 
 const { contact: c } = content;
 
 export default function Contact() {
-  const [form, setForm] = useState({
-    firstName: "",
-    lastName: "",
-    phone: "",
-    subject: c.form.subjects[0],
-    message: "",
-  });
-  const [sent, setSent] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Placeholder – integrate with backend/email service
-    setSent(true);
-  };
-
   return (
     <section id="kontakt" className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-8 sm:px-10 lg:px-12 xl:px-16">
@@ -96,117 +79,12 @@ export default function Contact() {
             <div className="mt-auto pt-6 border-t border-white/10">
               <p className="text-[#8ca3bc] text-xs mb-3">{c.labels.hours}</p>
               <p className="text-white text-sm">{contact.hours.weekdays}</p>
-              <p className="text-white text-sm">{contact.hours.saturday}</p>
             </div>
           </div>
 
           {/* Right – form */}
           <div className="lg:col-span-3">
-            {sent ? (
-              <div className="h-full flex flex-col items-center justify-center text-center py-16 gap-4">
-                <div className="w-16 h-16 rounded-full bg-gold-500/15 flex items-center justify-center">
-                  <svg className="w-8 h-8 text-gold-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <h3 className="text-2xl font-bold text-navy-900">{c.form.successHeading}</h3>
-                <p className="text-[#4a5568]">{c.form.successText}</p>
-                <button
-                  onClick={() => setSent(false)}
-                  className="mt-4 text-sm text-gold-500 font-semibold hover:underline cursor-pointer"
-                >
-                  {c.form.sendAnother}
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-                <div className="grid sm:grid-cols-2 gap-5">
-                  <div>
-                    <label className="block text-xs font-semibold text-navy-900 mb-1.5">
-                      {c.form.firstName}
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={form.firstName}
-                      onChange={(e) => setForm({ ...form, firstName: e.target.value })}
-                      placeholder="Jan"
-                      className="w-full border border-[#ddd8cc] rounded-lg px-4 py-3 text-sm text-navy-900 placeholder:text-[#a0a0a0] focus:outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 transition-colors"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-navy-900 mb-1.5">
-                      {c.form.lastName}
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={form.lastName}
-                      onChange={(e) => setForm({ ...form, lastName: e.target.value })}
-                      placeholder="Kowalski"
-                      className="w-full border border-[#ddd8cc] rounded-lg px-4 py-3 text-sm text-navy-900 placeholder:text-[#a0a0a0] focus:outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 transition-colors"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-navy-900 mb-1.5">
-                    {c.form.phone}
-                  </label>
-                  <input
-                    type="tel"
-                    value={form.phone}
-                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    placeholder="+48 000 000 000"
-                    className="w-full border border-[#ddd8cc] rounded-lg px-4 py-3 text-sm text-navy-900 placeholder:text-[#a0a0a0] focus:outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-navy-900 mb-2">
-                    {c.form.subjectLabel}
-                  </label>
-                  <div className="flex flex-wrap gap-2">
-                    {c.form.subjects.map((s) => (
-                      <label key={s} className="flex items-center gap-2 cursor-pointer group">
-                        <input
-                          type="radio"
-                          name="subject"
-                          value={s}
-                          checked={form.subject === s}
-                          onChange={() => setForm({ ...form, subject: s })}
-                          className="accent-gold-500 w-4 h-4 cursor-pointer"
-                        />
-                        <span className={`text-sm font-medium transition-colors ${form.subject === s ? "text-gold-500" : "text-[#4a5568] group-hover:text-navy-900"}`}>
-                          {s}
-                        </span>
-                      </label>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-navy-900 mb-1.5">
-                    {c.form.message}
-                  </label>
-                  <textarea
-                    required
-                    rows={5}
-                    value={form.message}
-                    onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    placeholder="Opisz krótko swoją sprawę..."
-                    className="w-full border border-[#ddd8cc] rounded-lg px-4 py-3 text-sm text-navy-900 placeholder:text-[#a0a0a0] focus:outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/200 transition-colors resize-none"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="self-end bg-gold-500 hover:bg-gold-400 text-navy-900 font-semibold px-8 py-3.5 rounded-lg transition-colors duration-200 text-sm cursor-pointer"
-                >
-                  {c.form.submit}
-                </button>
-              </form>
-            )}
+            <ContactForm />
           </div>
         </div>
       </div>

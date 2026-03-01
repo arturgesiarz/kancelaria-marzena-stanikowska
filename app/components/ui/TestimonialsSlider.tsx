@@ -2,12 +2,17 @@
 
 import { useState, useCallback, useEffect } from "react";
 import { content } from "@/app/lib/content";
+import { useBreakpoint } from "@/app/lib/hooks/useBreakpoint";
 import StarRating from "./StarRating";
 
 const { testimonials: t } = content;
 
-const VISIBLE = 3;
 const CHAR_LIMIT = 160;
+
+// gap-6 = 24px — must match the flex gap below
+const GAP = 24;
+
+const VISIBLE_BY_BREAKPOINT = { sm: 1, md: 2, lg: 3 } as const;
 
 type TestimonialItem = (typeof t.items)[number];
 
@@ -34,7 +39,7 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
   );
 
   return (
-    <div className="shrink-0 w-full md:w-[calc((100%-32px)/2)] lg:w-[calc((100%-64px)/3)] bg-navy-800 border border-white/10 rounded-xl p-7 flex flex-col gap-4">
+    <div className="shrink-0 w-full md:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)] bg-navy-800 border border-white/10 rounded-xl p-7 flex flex-col gap-4">
       <StarRating rating={item.rating} />
 
       <div className="flex-1">
@@ -69,17 +74,29 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
   );
 }
 
-export default function TestimonialsSlider() {
+interface TestimonialsSliderProps {
+  infinite?: boolean;
+}
+
+export default function TestimonialsSlider({ infinite = false }: TestimonialsSliderProps) {
+  const breakpoint = useBreakpoint();
+  const visibleCount = VISIBLE_BY_BREAKPOINT[breakpoint];
+  const maxStart = Math.max(0, t.items.length - visibleCount);
+
   const [active, setActive] = useState(0);
-  const maxStart = t.items.length - VISIBLE;
+
+  useEffect(() => {
+    const t = setTimeout(() => setActive(0), 0);
+    return () => clearTimeout(t);
+  }, [visibleCount]);
 
   const prev = useCallback(() => {
-    setActive((a) => Math.max(0, a - 1));
-  }, []);
+    setActive((a) => (infinite && a === 0 ? maxStart : Math.max(0, a - 1)));
+  }, [infinite, maxStart]);
 
   const next = useCallback(() => {
-    setActive((a) => Math.min(maxStart, a + 1));
-  }, [maxStart]);
+    setActive((a) => (infinite && a === maxStart ? 0 : Math.min(maxStart, a + 1)));
+  }, [infinite, maxStart]);
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -95,7 +112,7 @@ export default function TestimonialsSlider() {
         <div
           className="flex gap-6 transition-transform duration-500 ease-in-out"
           style={{
-            transform: `translateX(calc(-${active} * (100% / ${VISIBLE} + 8px)))`,
+            transform: `translateX(calc(-${active} * (100% + ${GAP}px) / ${visibleCount}))`,
           }}
         >
           {t.items.map((item, i) => (
@@ -122,7 +139,7 @@ export default function TestimonialsSlider() {
         <div className="flex gap-3">
           <button
             onClick={prev}
-            disabled={active === 0}
+            disabled={!infinite && active === 0}
             aria-label="Poprzednia opinia"
             className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:border-gold-500 hover:text-gold-500 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
           >
@@ -132,7 +149,7 @@ export default function TestimonialsSlider() {
           </button>
           <button
             onClick={next}
-            disabled={active === maxStart}
+            disabled={!infinite && active === maxStart}
             aria-label="Następna opinia"
             className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white hover:border-gold-500 hover:text-gold-500 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
           >

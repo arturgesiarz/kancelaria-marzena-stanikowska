@@ -19,7 +19,7 @@ export default function Testimonials() {
           </p>
         </div>
 
-        <TestimonialsSlider />
+        <TestimonialsSlider infinite />
       </div>
     </section>
   );

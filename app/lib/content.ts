@@ -42,25 +42,21 @@ export const content = {
         title: "Prawo karne",
         description:
           "Obrona w postępowaniach karnych i karnoskarbowych, reprezentacja pokrzywdzonych, sporządzanie środków zaskarżenia.",
-        image: "/services.jpg",
       },
       {
         title: "Prawo cywilne",
         description:
           "Dochodzenie roszczeń majątkowych, sprawy odszkodowawcze, umowy, nieruchomości, postępowania egzekucyjne.",
-        image: "/about.jpg",
       },
       {
         title: "Prawo rodzinne",
         description:
           "Sprawy rozwodowe, alimentacyjne, dotyczące władzy rodzicielskiej, podziału majątku i kontaktów z dziećmi.",
-        image: "/services.jpg",
       },
       {
         title: "Prawo gospodarcze",
         description:
           "Obsługa prawna przedsiębiorców, zakładanie spółek, umowy handlowe, windykacja należności.",
-        image: "/about.jpg",
       },
     ],
   },
