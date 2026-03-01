@@ -110,11 +110,18 @@ export const content = {
     description:
       "Wierzymy, że najlepszym świadectwem naszej pracy są opinie Klientów, którzy powierzyli nam swoje sprawy i są z nas zadowoleni.",
     clientLabel: "Klient kancelarii",
+    showMore: "Pokaż więcej",
+    showLess: "Pokaż mniej",
     items: [
       {
-        name: "Michał Kowalski",
+        name: "Piotr Gaweł",
         rating: 5,
-        text: "Pani Marzena prowadziła moją sprawę z ogromnym profesjonalizmem i zaangażowaniem. Dzięki jej wiedzy i determinacji uzyskałem korzystne rozstrzygnięcie. Polecam każdemu, kto szuka rzetelnego radcy prawnego.",
+        text: "Z całego serca polecam Panią Mecenas. To niezwykle kompetentna, rzetelna i zaangażowana osoba, która od pierwszego kontaktu wzbudza zaufanie. Moja sprawa została przeprowadzona bardzo profesjonalnie, z pełnym wyjaśnieniem wszystkich etapów postępowania i możliwych rozwiązań.\n" +
+            "\n" +
+            "Pani Adwokat wykazuje się ogromną wiedzą, spokojem oraz empatią, co w trudnych sytuacjach ma ogromne znaczenie. Zawsze cierpliwie odpowiadała na pytania i na bieżąco informowała o postępach w sprawie.\n" +
+            "\n" +
+            "Dzięki jej wsparciu czułem się pewnie i bezpiecznie. Jeśli ktoś szuka skutecznego i godnego zaufania pełnomocnika — lepiej trafić nie można.",
+        source: "https://maps.app.goo.gl/Lw9SdNkqWWTtXRRt8",
       },
       {
         name: "Anna Wiśniewska",
