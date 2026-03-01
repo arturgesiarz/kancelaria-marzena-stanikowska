@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { content } from "@/app/lib/content";
+import OptionSelect from "./OptionSelect";
 
 const { contact: c } = content;
 
@@ -111,25 +112,11 @@ export default function ContactForm() {
         <label className="block text-xs font-semibold text-navy-900 mb-2">
           {c.form.subjectLabel}
         </label>
-        <div className="flex flex-wrap gap-2">
-          {c.form.subjects.map((s) => (
-            <label key={s} className="flex items-center gap-2 cursor-pointer group">
-              <input
-                type="radio"
-                name="subject"
-                value={s}
-                checked={formik.values.subject === s}
-                onChange={() => formik.setFieldValue("subject", s)}
-                className="accent-gold-500 w-4 h-4 cursor-pointer"
-              />
-              <span className={`text-sm font-medium transition-colors ${
-                formik.values.subject === s ? "text-gold-500" : "text-[#4a5568] group-hover:text-navy-900"
-              }`}>
-                {s}
-              </span>
-            </label>
-          ))}
-        </div>
+        <OptionSelect
+          options={c.form.subjects}
+          value={formik.values.subject}
+          onChange={(val) => formik.setFieldValue("subject", val)}
+        />
       </div>
 
       <div>
