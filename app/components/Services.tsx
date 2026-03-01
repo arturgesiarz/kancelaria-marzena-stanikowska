@@ -1,31 +1,7 @@
 import Image from "next/image";
+import { content } from "@/app/lib/content";
 
-const services = [
-  {
-    title: "Prawo karne",
-    description:
-      "Obrona w postępowaniach karnych i karnoskarbowych, reprezentacja pokrzywdzonych, sporządzanie środków zaskarżenia.",
-    image: "/services.jpg",
-  },
-  {
-    title: "Prawo cywilne",
-    description:
-      "Dochodzenie roszczeń majątkowych, sprawy odszkodowawcze, umowy, nieruchomości, postępowania egzekucyjne.",
-    image: "/about.jpg",
-  },
-  {
-    title: "Prawo rodzinne",
-    description:
-      "Sprawy rozwodowe, alimentacyjne, dotyczące władzy rodzicielskiej, podziału majątku i kontaktów z dziećmi.",
-    image: "/services.jpg",
-  },
-  {
-    title: "Prawo gospodarcze",
-    description:
-      "Obsługa prawna przedsiębiorców, zakładanie spółek, umowy handlowe, windykacja należności.",
-    image: "/about.jpg",
-  },
-];
+const { services } = content;
 
 export default function Services() {
   return (
@@ -34,20 +10,19 @@ export default function Services() {
         {/* Header */}
         <div className="text-center mb-16">
           <p className="text-gold-500 text-sm font-semibold tracking-widest uppercase mb-3">
-            Co oferujemy
+            {services.tagline}
           </p>
           <h2 className="text-3xl lg:text-4xl font-extrabold text-navy-900 mb-4">
-            Zakres usług
+            {services.heading}
           </h2>
           <p className="text-[#4a5568] max-w-xl mx-auto leading-relaxed">
-            Oferujemy kompleksową pomoc prawną w wielu dziedzinach prawa,
-            zapewniając profesjonalną obsługę na każdym etapie postępowania.
+            {services.description}
           </p>
         </div>
 
         {/* Service cards */}
         <div className="grid md:grid-cols-2 gap-8">
-          {services.map((service) => (
+          {services.items.map((service) => (
             <div
               key={service.title}
               className="group flex gap-6 bg-cream-50 rounded-xl p-6 border border-[#e8e4d9] hover:border-gold-500/40 hover:shadow-md transition-all duration-300"

@@ -1,20 +1,17 @@
 "use client";
 
 import { useState } from "react";
+import { contact } from "@/app/lib/siteConfig";
+import { content } from "@/app/lib/content";
 
-const subjects = [
-  "Sprawa karna",
-  "Sprawa cywilna",
-  "Sprawa rodzinna",
-  "Sprawa gospodarcza",
-];
+const { contact: c } = content;
 
 export default function Contact() {
   const [form, setForm] = useState({
     firstName: "",
     lastName: "",
     phone: "",
-    subject: subjects[0],
+    subject: c.form.subjects[0],
     message: "",
   });
   const [sent, setSent] = useState(false);
@@ -31,14 +28,13 @@ export default function Contact() {
         {/* Header */}
         <div className="text-center mb-16">
           <p className="text-gold-500 text-sm font-semibold tracking-widest uppercase mb-3">
-            Napisz do nas
+            {c.tagline}
           </p>
           <h2 className="text-3xl lg:text-4xl font-extrabold text-navy-900 mb-4">
-            Kontakt
+            {c.heading}
           </h2>
           <p className="text-navy-900 max-w-xl mx-auto leading-relaxed">
-            Skontaktuj się z nami w celu omówienia szczegółów Twojej sprawy.
-            Chętnie odpowiemy na wszelkie pytania.
+            {c.description}
           </p>
         </div>
 
@@ -46,7 +42,7 @@ export default function Contact() {
           {/* Left – contact info */}
           <div className="lg:col-span-2 bg-navy-900 rounded-2xl p-8 text-white flex flex-col gap-8">
             <div>
-              <h3 className="text-xl font-bold mb-6">Dane kontaktowe</h3>
+              <h3 className="text-xl font-bold mb-6">{c.infoHeading}</h3>
               <div className="flex flex-col gap-5">
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 rounded-lg bg-gold-500/20 flex items-center justify-center shrink-0 mt-0.5">
@@ -55,9 +51,9 @@ export default function Contact() {
                     </svg>
                   </div>
                   <div>
-                    <p className="text-[#8ca3bc] text-xs mb-1">Telefon</p>
-                    <a href="tel:+48000000000" className="text-white font-semibold hover:text-gold-500 transition-colors">
-                      +48 000 000 000
+                    <p className="text-[#8ca3bc] text-xs mb-1">{c.labels.phone}</p>
+                    <a href={contact.phoneHref} className="text-white font-semibold hover:text-gold-500 transition-colors">
+                      {contact.phone}
                     </a>
                   </div>
                 </div>
@@ -68,9 +64,9 @@ export default function Contact() {
                     </svg>
                   </div>
                   <div>
-                    <p className="text-[#8ca3bc] text-xs mb-1">E-mail</p>
-                    <a href="mailto:kontakt@kancelaria-ms.pl" className="text-white font-semibold hover:text-gold-500 transition-colors">
-                      kontakt@kancelaria-ms.pl
+                    <p className="text-[#8ca3bc] text-xs mb-1">{c.labels.email}</p>
+                    <a href={contact.emailHref} className="text-white font-semibold hover:text-gold-500 transition-colors">
+                      {contact.email}
                     </a>
                   </div>
                 </div>
@@ -82,20 +78,25 @@ export default function Contact() {
                     </svg>
                   </div>
                   <div>
-                    <p className="text-[#8ca3bc] text-xs mb-1">Adres</p>
-                    <p className="text-white font-semibold leading-relaxed">
-                      ul. Przykładowa 1/2<br />
-                      00-000 Miasto
-                    </p>
+                    <p className="text-[#8ca3bc] text-xs mb-1">{c.labels.address}</p>
+                    <a
+                      href={contact.address.mapsHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-white font-semibold leading-relaxed hover:text-gold-500 transition-colors"
+                    >
+                      {contact.address.street}<br />
+                      {contact.address.city}
+                    </a>
                   </div>
                 </div>
               </div>
             </div>
 
             <div className="mt-auto pt-6 border-t border-white/10">
-              <p className="text-[#8ca3bc] text-xs mb-3">Godziny przyjęć</p>
-              <p className="text-white text-sm">Pon – Pt: 9:00 – 17:00</p>
-              <p className="text-white text-sm">Sob: po wcześniejszym umówieniu</p>
+              <p className="text-[#8ca3bc] text-xs mb-3">{c.labels.hours}</p>
+              <p className="text-white text-sm">{contact.hours.weekdays}</p>
+              <p className="text-white text-sm">{contact.hours.saturday}</p>
             </div>
           </div>
 
@@ -108,13 +109,13 @@ export default function Contact() {
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
-                <h3 className="text-2xl font-bold text-navy-900">Dziękujemy za wiadomość!</h3>
-                <p className="text-[#4a5568]">Skontaktujemy się z Tobą w możliwie najkrótszym czasie.</p>
+                <h3 className="text-2xl font-bold text-navy-900">{c.form.successHeading}</h3>
+                <p className="text-[#4a5568]">{c.form.successText}</p>
                 <button
                   onClick={() => setSent(false)}
                   className="mt-4 text-sm text-gold-500 font-semibold hover:underline cursor-pointer"
                 >
-                  Wyślij kolejną wiadomość
+                  {c.form.sendAnother}
                 </button>
               </div>
             ) : (
@@ -122,7 +123,7 @@ export default function Contact() {
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
                     <label className="block text-xs font-semibold text-navy-900 mb-1.5">
-                      Imię
+                      {c.form.firstName}
                     </label>
                     <input
                       type="text"
@@ -135,7 +136,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-navy-900 mb-1.5">
-                      Nazwisko
+                      {c.form.lastName}
                     </label>
                     <input
                       type="text"
@@ -150,7 +151,7 @@ export default function Contact() {
 
                 <div>
                   <label className="block text-xs font-semibold text-navy-900 mb-1.5">
-                    Numer telefonu
+                    {c.form.phone}
                   </label>
                   <input
                     type="tel"
@@ -163,10 +164,10 @@ export default function Contact() {
 
                 <div>
                   <label className="block text-xs font-semibold text-navy-900 mb-2">
-                    Wybierz temat sprawy
+                    {c.form.subjectLabel}
                   </label>
                   <div className="flex flex-wrap gap-2">
-                    {subjects.map((s) => (
+                    {c.form.subjects.map((s) => (
                       <label key={s} className="flex items-center gap-2 cursor-pointer group">
                         <input
                           type="radio"
@@ -186,7 +187,7 @@ export default function Contact() {
 
                 <div>
                   <label className="block text-xs font-semibold text-navy-900 mb-1.5">
-                    Wiadomość
+                    {c.form.message}
                   </label>
                   <textarea
                     required
@@ -202,7 +203,7 @@ export default function Contact() {
                   type="submit"
                   className="self-end bg-gold-500 hover:bg-gold-400 text-navy-900 font-semibold px-8 py-3.5 rounded-lg transition-colors duration-200 text-sm cursor-pointer"
                 >
-                  Wyślij zapytanie
+                  {c.form.submit}
                 </button>
               </form>
             )}

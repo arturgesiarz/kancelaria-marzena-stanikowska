@@ -1,34 +1,9 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
+import { content } from "@/app/lib/content";
 
-const testimonials = [
-  {
-    name: "Michał Kowalski",
-    rating: 5,
-    text: "Pani Marzena prowadziła moją sprawę z ogromnym profesjonalizmem i zaangażowaniem. Dzięki jej wiedzy i determinacji uzyskałem korzystne rozstrzygnięcie. Polecam każdemu, kto szuka rzetelnego radcy prawnego.",
-  },
-  {
-    name: "Anna Wiśniewska",
-    rating: 5,
-    text: "Skorzystałam z usług kancelarii w sprawie rodzinnej. Byłam pod ogromnym wrażeniem podejścia i empatii. Pani Marzena wyjaśniła mi wszystkie aspekty prawne w sposób jasny i zrozumiały. Dziękuję za wsparcie w trudnym czasie.",
-  },
-  {
-    name: "Tomasz Nowak",
-    rating: 5,
-    text: "Bardzo sprawna obsługa, terminowość i skuteczność – to cechy tej kancelarii. Moja sprawa gospodarcza zakończyła się sukcesem. Zdecydowanie polecam współpracę z Panią Marzeną.",
-  },
-  {
-    name: "Katarzyna Lewandowska",
-    rating: 4,
-    text: "Profesjonalne podejście, stały kontakt i pełne zaangażowanie w sprawę. Byłam informowana o każdym kroku postępowania. Kancelaria godna zaufania – serdecznie polecam.",
-  },
-  {
-    name: "Piotr Zając",
-    rating: 5,
-    text: "Dzięki pomocy Pani Marzeny wygrałem sprawę, w której nie miałem nadziei na sukces. Kompetencja, rzetelność i ludzkie podejście – tego można się spodziewać współpracując z tą kancelarią.",
-  },
-];
+const { testimonials: t } = content;
 
 function StarRating({ rating }: { rating: number }) {
   return (
@@ -51,7 +26,7 @@ const VISIBLE = 3;
 
 export default function Testimonials() {
   const [active, setActive] = useState(0);
-  const total = testimonials.length;
+  const total = t.items.length;
   const maxStart = total - VISIBLE;
 
   const prev = useCallback(() => {
@@ -76,14 +51,13 @@ export default function Testimonials() {
         {/* Header */}
         <div className="text-center mb-16">
           <p className="text-gold-500 text-sm font-semibold tracking-widest uppercase mb-3">
-            Co mówią Klienci
+            {t.tagline}
           </p>
           <h2 className="text-3xl lg:text-4xl font-extrabold text-white mb-4 leading-tight">
-            Profesjonalizm i zaangażowanie<br className="hidden md:block" /> w każdą sprawę.
+            {t.heading}
           </h2>
           <p className="text-[#8ca3bc] max-w-xl mx-auto leading-relaxed">
-            Wierzymy, że najlepszym świadectwem naszej pracy są opinie Klientów,
-            którzy powierzyli nam swoje sprawy i są z nas zadowoleni.
+            {t.description}
           </p>
         </div>
 
@@ -95,24 +69,24 @@ export default function Testimonials() {
               transform: `translateX(calc(-${active} * (100% / ${VISIBLE} + 8px)))`,
             }}
           >
-            {testimonials.map((t, i) => (
+            {t.items.map((item, i) => (
               <div
                 key={i}
                 className="shrink-0 w-full md:w-[calc((100%-32px)/2)] lg:w-[calc((100%-64px)/3)] bg-navy-800 border border-white/10 rounded-xl p-7 flex flex-col gap-4"
               >
-                <StarRating rating={t.rating} />
+                <StarRating rating={item.rating} />
                 <p className="text-[#c0ccd8] text-sm leading-relaxed flex-1">
-                  &ldquo;{t.text}&rdquo;
+                  &ldquo;{item.text}&rdquo;
                 </p>
                 <div className="flex items-center gap-3 pt-3 border-t border-white/10">
                   <div className="w-10 h-10 rounded-full bg-gold-500/20 flex items-center justify-center shrink-0">
                     <span className="text-gold-500 font-bold text-sm">
-                      {t.name.charAt(0)}
+                      {item.name.charAt(0)}
                     </span>
                   </div>
                   <div>
-                    <p className="text-white font-semibold text-sm">{t.name}</p>
-                    <p className="text-[#8ca3bc] text-xs">Klient kancelarii</p>
+                    <p className="text-white font-semibold text-sm">{item.name}</p>
+                    <p className="text-[#8ca3bc] text-xs">{t.clientLabel}</p>
                   </div>
                 </div>
               </div>

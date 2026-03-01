@@ -1,12 +1,8 @@
-import Image from "next/image";
+import LogoBrand from "./ui/LogoBrand";
+import { contact, company, navLinks } from "@/app/lib/siteConfig";
+import { content } from "@/app/lib/content";
 
-const navLinks = [
-  { label: "O kancelarii", href: "#o-kancelarii" },
-  { label: "Zakres usług", href: "#zakres-uslug" },
-  { label: "Dlaczego my?", href: "#dlaczego-my" },
-  { label: "Opinie", href: "#opinie" },
-  { label: "Kontakt", href: "#kontakt" },
-];
+const { footer } = content;
 
 export default function Footer() {
   return (
@@ -15,23 +11,19 @@ export default function Footer() {
         <div className="grid md:grid-cols-3 gap-12">
           {/* Brand */}
           <div className="flex flex-col gap-5">
-            <Image
-              src="/logo-with-name.png"
-              alt="Marzena Stanikowska Radca Prawny"
-              width={180}
-              height={48}
-              className="h-10 w-auto object-contain"
-            />
+            <div className="flex items-center gap-3">
+              <LogoBrand />
+            </div>
+
             <p className="text-[#8ca3bc] text-sm leading-relaxed">
-              Profesjonalna obsługa prawna z wieloletnim doświadczeniem.
-              Działamy z pełnym zaangażowaniem dla każdego Klienta.
+              {footer.description}
             </p>
           </div>
 
           {/* Navigation */}
           <div>
             <h4 className="text-sm font-bold tracking-widest uppercase text-gold-500 mb-5">
-              Nawigacja
+              {footer.navHeading}
             </h4>
             <ul className="flex flex-col gap-3">
               {navLinks.map((link) => (
@@ -50,22 +42,29 @@ export default function Footer() {
           {/* Contact */}
           <div>
             <h4 className="text-sm font-bold tracking-widest uppercase text-gold-500 mb-5">
-              Kontakt
+              {footer.contactHeading}
             </h4>
             <ul className="flex flex-col gap-3 text-[#8ca3bc] text-sm">
               <li>
-                <a href="tel:+48000000000" className="hover:text-gold-500 transition-colors">
-                  +48 000 000 000
+                <a href={contact.phoneHref} className="hover:text-gold-500 transition-colors">
+                  {contact.phone}
                 </a>
               </li>
               <li>
-                <a href="mailto:kontakt@kancelaria-ms.pl" className="hover:text-gold-500 transition-colors">
-                  kontakt@kancelaria-ms.pl
+                <a href={contact.emailHref} className="hover:text-gold-500 transition-colors">
+                  {contact.email}
                 </a>
               </li>
               <li className="leading-relaxed">
-                ul. Przykładowa 1/2<br />
-                00-000 Miasto
+                  <a
+                      href={contact.address.mapsHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-gold-500 transition-colors"
+                  >
+                    {contact.address.street}<br />
+                    {contact.address.city}
+                  </a>
               </li>
             </ul>
           </div>
@@ -76,11 +75,8 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[#4a6580] text-xs">
           <p>
-            &copy; {new Date().getFullYear()} Kancelaria Radcy Prawnego Marzena Stanikowska. Wszelkie prawa zastrzeżone.
+            &copy; {new Date().getFullYear()} {company.fullName}.
           </p>
-          <div className="flex items-center gap-3">
-            <a href="#" className="hover:text-gold-500 transition-colors">Polityka prywatności</a>
-          </div>
         </div>
       </div>
     </footer>

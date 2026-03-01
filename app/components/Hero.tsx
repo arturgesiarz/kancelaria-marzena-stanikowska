@@ -1,13 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { contact } from "@/app/lib/siteConfig";
+import { content } from "@/app/lib/content";
 
-const stats = [
-  { value: 100, suffix: "+", label: "Zakończonych Spraw i Wygranych Procesów" },
-  { value: 10, suffix: "+", label: "Lat Doświadczenia" },
-  { value: 100, suffix: "%", label: "Zaangażowania" },
-  { value: 600, suffix: "+", label: "Porad Prawnych" },
-];
+const { hero } = content;
 
 function useCountUp(target: number, duration = 1800, started: boolean) {
   const [count, setCount] = useState(0);
@@ -90,15 +87,13 @@ export default function Hero() {
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-10 pt-24 pb-32 flex justify-end">
           <div className="max-w-xl lg:max-w-2xl">
             <p className="text-gold-500 text-sm font-semibold tracking-widest uppercase mb-3">
-              Kancelaria Radcy Prawnego
+              {hero.tagline}
             </p>
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-normal text-white leading-tight tracking-tight mb-5">
-              PROFESJONALIZM I ZAANGAŻOWANIE W KAŻDĄ SPRAWĘ
+              {hero.heading}
             </h1>
             <p className="text-[#c8c2b4] text-base lg:text-lg leading-relaxed mb-8">
-              Zapewniamy kompleksową obsługę prawną z wieloletnim doświadczeniem.
-              Każda sprawa traktowana jest indywidualnie z pełnym zaangażowaniem
-              i najwyższą starannością.
+              {hero.description}
             </p>
             <div className="flex flex-wrap gap-4">
               <button
@@ -112,13 +107,13 @@ export default function Hero() {
                 }}
                 className="bg-gold-500 hover:bg-gold-400 text-navy-900 font-semibold px-6 py-3 rounded-md transition-colors duration-200 cursor-pointer text-sm"
               >
-                Więcej informacji
+                {hero.ctaMore}
               </button>
               <a
-                href="tel:+48000000000"
+                href={contact.phoneHref}
                 className="border border-white/40 hover:border-gold-500 text-white hover:text-gold-500 font-semibold px-6 py-3 rounded-md transition-colors duration-200 text-sm"
               >
-                +48 000 000 000
+                {contact.phone}
               </a>
             </div>
           </div>
@@ -131,7 +126,7 @@ export default function Hero() {
             className="w-full max-w-4xl bg-(--color-cream-50) rounded-t-2xl shadow-[0_-4px_20px_rgba(0,0,0,0.08)] border border-b-0 border-[#e8e4d9]"
           >
             <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-[#e8e4d9]">
-              {stats.map((stat) => (
+              {hero.stats.map((stat) => (
                 <StatItem key={stat.label} {...stat} started={statsStarted} />
               ))}
             </div>

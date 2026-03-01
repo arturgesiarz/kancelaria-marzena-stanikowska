@@ -1,22 +1,27 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Image from "next/image";
-
-const navLinks = [
-  { label: "O kancelarii", href: "#o-kancelarii" },
-  { label: "Zakres usług", href: "#zakres-uslug" },
-  { label: "Dlaczego my?", href: "#dlaczego-my" },
-  { label: "Opinie", href: "#opinie" },
-  { label: "Kontakt", href: "#kontakt" },
-];
+import LogoBrand from "./ui/LogoBrand";
+import { contact, navLinks } from "@/app/lib/siteConfig";
+import { content } from "@/app/lib/content";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const currentY = window.scrollY;
+      setScrolled(currentY > 20);
+      if (currentY > lastY && currentY > 80) {
+        setHidden(true);
+      } else {
+        setHidden(false);
+      }
+      lastY = currentY;
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -38,26 +43,19 @@ export default function Navbar() {
         scrolled
           ? "bg-navy-900/95 backdrop-blur-sm shadow-lg"
           : "bg-navy-900"
-      }`}
+      } ${hidden ? "-translate-y-full" : "translate-y-0"}`}
     >
-      <nav className="max-w-7xl mx-auto px-6 lg:px-10 h-[72px] flex items-center justify-between">
+      <nav className="max-w-7xl mx-auto px-6 lg:px-10 h-24 flex items-center justify-between">
         {/* Logo */}
         <a
-          href="#"
-          onClick={(e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }}
-          className="flex items-center gap-3 shrink-0"
+            href="#"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            className="flex items-center gap-3 shrink-0"
         >
-          <Image
-            src="/logo-with-name.png"
-            alt="Marzena Stanikowska Radca Prawny"
-            width={180}
-            height={48}
-            className="h-10 w-auto object-contain"
-            priority
-          />
+          <LogoBrand />
         </a>
 
         {/* Desktop nav links */}
@@ -77,16 +75,16 @@ export default function Navbar() {
         {/* Right side */}
         <div className="hidden lg:flex items-center gap-5">
           <a
-            href="tel:+48000000000"
+            href={contact.phoneHref}
             className="text-gold-500 text-sm font-medium hover:text-gold-400 transition-colors"
           >
-            +48 000 000 000
+            {contact.phone}
           </a>
           <button
             onClick={() => handleLinkClick("#kontakt")}
             className="bg-gold-500 hover:bg-gold-400 text-navy-900 text-sm font-semibold px-5 py-2.5 rounded-md transition-colors duration-200 cursor-pointer"
           >
-            Skontaktuj się
+            {content.navbar.cta}
           </button>
         </div>
 
@@ -136,7 +134,7 @@ export default function Navbar() {
               onClick={() => handleLinkClick("#kontakt")}
               className="bg-gold-500 hover:bg-gold-400 text-navy-900 text-sm font-semibold px-5 py-2.5 rounded-md transition-colors w-full cursor-pointer"
             >
-              Skontaktuj się
+              {content.navbar.cta}
             </button>
           </li>
         </ul>
