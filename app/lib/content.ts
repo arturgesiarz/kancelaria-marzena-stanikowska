@@ -42,25 +42,21 @@ export const content = {
         title: "Prawo karne",
         description:
           "Obrona w postępowaniach karnych i karnoskarbowych, reprezentacja pokrzywdzonych, sporządzanie środków zaskarżenia.",
-        image: "/services.jpg",
       },
       {
         title: "Prawo cywilne",
         description:
           "Dochodzenie roszczeń majątkowych, sprawy odszkodowawcze, umowy, nieruchomości, postępowania egzekucyjne.",
-        image: "/about.jpg",
       },
       {
         title: "Prawo rodzinne",
         description:
           "Sprawy rozwodowe, alimentacyjne, dotyczące władzy rodzicielskiej, podziału majątku i kontaktów z dziećmi.",
-        image: "/services.jpg",
       },
       {
         title: "Prawo gospodarcze",
         description:
           "Obsługa prawna przedsiębiorców, zakładanie spółek, umowy handlowe, windykacja należności.",
-        image: "/about.jpg",
       },
     ],
   },
@@ -110,31 +106,46 @@ export const content = {
     description:
       "Wierzymy, że najlepszym świadectwem naszej pracy są opinie Klientów, którzy powierzyli nam swoje sprawy i są z nas zadowoleni.",
     clientLabel: "Klient kancelarii",
+    showMore: "Pokaż więcej",
+    showLess: "Pokaż mniej",
     items: [
       {
-        name: "Michał Kowalski",
+        name: "Piotr Gaweł",
         rating: 5,
-        text: "Pani Marzena prowadziła moją sprawę z ogromnym profesjonalizmem i zaangażowaniem. Dzięki jej wiedzy i determinacji uzyskałem korzystne rozstrzygnięcie. Polecam każdemu, kto szuka rzetelnego radcy prawnego.",
+        text: "Z całego serca polecam Panią Mecenas. To niezwykle kompetentna, rzetelna i zaangażowana osoba, która od pierwszego kontaktu wzbudza zaufanie. Moja sprawa została przeprowadzona bardzo profesjonalnie, z pełnym wyjaśnieniem wszystkich etapów postępowania i możliwych rozwiązań.\n" +
+            "\n" +
+            "Pani Adwokat wykazuje się ogromną wiedzą, spokojem oraz empatią, co w trudnych sytuacjach ma ogromne znaczenie. Zawsze cierpliwie odpowiadała na pytania i na bieżąco informowała o postępach w sprawie.\n" +
+            "\n" +
+            "Dzięki jej wsparciu czułem się pewnie i bezpiecznie. Jeśli ktoś szuka skutecznego i godnego zaufania pełnomocnika — lepiej trafić nie można.",
+        source: "https://maps.app.goo.gl/Lw9SdNkqWWTtXRRt8",
       },
       {
-        name: "Anna Wiśniewska",
+        name: "Marta Radziszewska",
         rating: 5,
-        text: "Skorzystałam z usług kancelarii w sprawie rodzinnej. Byłam pod ogromnym wrażeniem podejścia i empatii. Pani Marzena wyjaśniła mi wszystkie aspekty prawne w sposób jasny i zrozumiały. Dziękuję za wsparcie w trudnym czasie.",
+        text: "Serdecznie polecam panią Marzenę Stanikowską każdemu, kto szuka profesjonalnego prawnika, dla którego dobro klienta jest zawsze na pierwszym miejscu.\n" +
+            "Pani mecenas Marzena Stanikowska to osoba o wyjątkowym profesjonalizmie i zaangażowaniu. Każdą sprawę prowadzi z ogromną rzetelnością i dbałością o szczegóły, a przy tym potrafi okazać empatię i zrozumienie wobec klienta. Jej życzliwość, spokój i cierpliwość sprawiają, że współpraca przebiega w atmosferze zaufania i poczucia bezpieczeństwa.\n" +
+            "To radca prawny, któremu można zaufać zarówno pod względem merytorycznym, jak i ludzkim.",
+        source: "https://maps.app.goo.gl/4fCEveBWTL4Qwcty5",
       },
       {
-        name: "Tomasz Nowak",
+        name: "Nikola Karczmarek",
         rating: 5,
-        text: "Bardzo sprawna obsługa, terminowość i skuteczność – to cechy tej kancelarii. Moja sprawa gospodarcza zakończyła się sukcesem. Zdecydowanie polecam współpracę z Panią Marzeną.",
+        text: "Pani Mecenas prowadziła moją sprawę spadkową z ogromnym sukcesem. Kancelarię polecił mi mój brat, któremu Pani Mecenas też prowadziła sprawę.\n" +
+            "Dzięki zrozumieniu i ogromnej wiedzy Pani Mecenas, sprawa która dla wielu prawników  była skomplikowana została wygrana.\n" +
+            "Jeszcze raz dziękuję za merytoryczne wsparcie, walkę do końca i nienaganny kontakt z kancelarią. Pani Mecenas wyróżnia się wysokim poziomem kultury, zrozumieniem i ludzkim podejściem do sprawy. Po prostu warto Pani zaufać. Polecam każdemu kto potrzebuje konkretnego i mądrego prawnika.",
+        source: "https://maps.app.goo.gl/ha9necJR9qnuDZy69"
       },
       {
-        name: "Katarzyna Lewandowska",
-        rating: 4,
-        text: "Profesjonalne podejście, stały kontakt i pełne zaangażowanie w sprawę. Byłam informowana o każdym kroku postępowania. Kancelaria godna zaufania – serdecznie polecam.",
+        name: "Katarzyna Piotrowska",
+        rating: 5,
+        text: "Pani Mecenas Marzena Stanikowska to osoba o wysokich kompetencjach, ogromnym profesjonalizmie i wyjątkowej kulturze osobistej. Jej życzliwość, zaangażowanie oraz pozytywne nastawienie sprawiają, że współpraca przebiega w atmosferze pełnego zaufania. Z pełnym przekonaniem polecam usługi Kancelarii każdemu, kto poszukuje rzetelnej i skutecznej pomocy prawnej.",
+        source: "https://maps.app.goo.gl/qnwsJSWUwBBpY6fV7"
       },
       {
-        name: "Piotr Zając",
+        name: "Cyprian Karczmarek",
         rating: 5,
-        text: "Dzięki pomocy Pani Marzeny wygrałem sprawę, w której nie miałem nadziei na sukces. Kompetencja, rzetelność i ludzkie podejście – tego można się spodziewać współpracując z tą kancelarią.",
+        text: "Bardzo polecam , miałem bardzo pilną sprawę akurat wtedy kiedy pani mecenas była na urlopie ale nawet wtedy pani mecenas nie zawiodła wygrała moją sprawę bardzo profesjonalnie i bez stresowo i pani również była bardzo cierpliwa .Bardzo dziękuję , nie ma lepszej kancelarii POLECAM  i DZIĘKUJĘ ZA PROFESJONALIZM I UCZCIWOŚĆ!!!",
+        source: "https://maps.app.goo.gl/93vsyfSh9Kwyh5ds7"
       },
     ],
   },

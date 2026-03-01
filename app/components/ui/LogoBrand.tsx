@@ -4,7 +4,7 @@ export default function LogoBrand() {
   return (
     <>
       <Image
-        src="/logo_mini-removebg-.png"
+        src="/logo-mini.png"
         alt="Marzena Stanikowska Radca Prawny"
         width={150}
         height={150}

@@ -12,6 +12,9 @@ export const metadata: Metadata = {
   title: "Kancelaria Radcy Prawnego Marzena Stanikowska",
   description:
     "Profesjonalna pomoc prawna – Kancelaria Radcy Prawnego Marzeny Stanikowskiej. Sprawy karne, cywilne, rodzinne i gospodarcze.",
+  icons: {
+    icon: "/logo-mini.png",
+  },
 };
 
 export default function RootLayout({
