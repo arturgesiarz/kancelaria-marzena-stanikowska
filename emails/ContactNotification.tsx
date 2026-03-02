@@ -19,7 +19,6 @@ interface ContactNotificationProps {
   phone?: string;
   subject: string;
   message: string;
-  baseUrl: string;
 }
 
 export default function ContactNotification({
@@ -29,7 +28,6 @@ export default function ContactNotification({
   phone,
   subject,
   message,
-  baseUrl,
 }: ContactNotificationProps) {
   return (
     <Html lang="pl">
@@ -44,9 +42,9 @@ export default function ContactNotification({
             <Row>
               <Column>
                 <Img
-                  src={`${baseUrl}/logo-full.png`}
+                  src={`https://www.marzena-stanikowska.pl/logo-mini.png`}
                   alt="Kancelaria Marzena Stanikowska"
-                  height={40}
+                  height={150}
                   style={logo}
                 />
               </Column>

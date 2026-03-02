@@ -16,14 +16,12 @@ interface ContactConfirmationProps {
   firstName: string;
   lastName: string;
   subject: string;
-  baseUrl: string;
 }
 
 export default function ContactConfirmation({
   firstName,
   lastName,
   subject,
-  baseUrl,
 }: ContactConfirmationProps) {
   return (
     <Html lang="pl">
@@ -34,9 +32,9 @@ export default function ContactConfirmation({
         <Section style={header}>
           <Container style={headerInner}>
             <Img
-              src={`${baseUrl}/logo-full.png`}
+              src={`https://www.marzena-stanikowska.pl/logo-mini.png`}
               alt="Kancelaria Marzena Stanikowska"
-              height={48}
+              height={150}
               style={logo}
             />
           </Container>
