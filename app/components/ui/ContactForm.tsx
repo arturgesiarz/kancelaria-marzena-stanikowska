@@ -11,6 +11,7 @@ const { contact: c } = content;
 const validationSchema = Yup.object({
   firstName: Yup.string().required("Imię jest wymagane"),
   lastName: Yup.string().required("Nazwisko jest wymagane"),
+  email: Yup.string().email("Nieprawidłowy adres e-mail").required("Adres e-mail jest wymagany"),
   phone: Yup.string().matches(/^[+\d\s\-()]{7,}$/, "Nieprawidłowy numer telefonu"),
   subject: Yup.string().required(),
   message: Yup.string().min(10, "Wiadomość jest za krótka").required("Wiadomość jest wymagana"),
@@ -23,18 +24,30 @@ const errorClass = "mt-1 text-xs text-red-500";
 
 export default function ContactForm() {
   const [sent, setSent] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const formik = useFormik({
     initialValues: {
       firstName: "",
       lastName: "",
+      email: "",
       phone: "",
       subject: c.form.subjects[0],
       message: "",
     },
     validationSchema,
-    onSubmit: (_values, { resetForm }) => {
-      // Placeholder – integrate with backend/email service
+    onSubmit: async (values, { resetForm }) => {
+      setSubmitError(null);
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      if (!res.ok) {
+        const json = await res.json().catch(() => ({}));
+        setSubmitError(json.error ?? "Wystąpił błąd. Spróbuj ponownie.");
+        return;
+      }
       setSent(true);
       resetForm();
     },
@@ -95,6 +108,21 @@ export default function ContactForm() {
 
       <div>
         <label className="block text-xs font-semibold text-navy-900 mb-1.5">
+          {c.form.email}
+        </label>
+        <input
+          type="email"
+          {...formik.getFieldProps("email")}
+          placeholder="jan.kowalski@gmail.com"
+          className={inputClass}
+        />
+        {formik.touched.email && formik.errors.email && (
+          <p className={errorClass}>{formik.errors.email}</p>
+        )}
+      </div>
+
+      <div>
+        <label className="block text-xs font-semibold text-navy-900 mb-1.5">
           {c.form.phone}
         </label>
         <input
@@ -133,6 +161,10 @@ export default function ContactForm() {
           <p className={errorClass}>{formik.errors.message}</p>
         )}
       </div>
+
+      {submitError && (
+        <p className="text-sm text-red-500">{submitError}</p>
+      )}
 
       <button
         type="submit"
