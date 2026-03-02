@@ -165,6 +165,7 @@ export const content = {
     form: {
       firstName: "Imię",
       lastName: "Nazwisko",
+      email: "Adres e-mail",
       phone: "Numer telefonu",
       subjectLabel: "Wybierz temat sprawy",
       subjects: ["Sprawa karna", "Sprawa cywilna", "Sprawa rodzinna", "Sprawa gospodarcza"],
