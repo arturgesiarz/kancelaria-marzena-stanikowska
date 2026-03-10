@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { content } from "@/app/lib/content";
+import { contact as siteContact } from "@/app/lib/siteConfig";
 import OptionSelect from "./OptionSelect";
 
 const { contact: c } = content;
@@ -24,7 +25,7 @@ const errorClass = "mt-1 text-xs text-red-500";
 
 export default function ContactForm() {
   const [sent, setSent] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [showServicePopup, setShowServicePopup] = useState(false);
 
   const formik = useFormik({
     initialValues: {
@@ -36,20 +37,8 @@ export default function ContactForm() {
       message: "",
     },
     validationSchema,
-    onSubmit: async (values, { resetForm }) => {
-      setSubmitError(null);
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      });
-      if (!res.ok) {
-        const json = await res.json().catch(() => ({}));
-        setSubmitError(json.error ?? "Wystąpił błąd. Spróbuj ponownie.");
-        return;
-      }
-      setSent(true);
-      resetForm();
+    onSubmit: async () => {
+      setShowServicePopup(true);
     },
   });
 
@@ -74,7 +63,35 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={formik.handleSubmit} className="flex flex-col gap-5">
+    <>
+      {showServicePopup && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/70 backdrop-blur-sm px-4">
+          <div className="bg-cream-50 rounded-2xl shadow-2xl max-w-sm w-full p-8 flex flex-col items-center text-center gap-4">
+            <div className="w-14 h-14 rounded-full bg-gold-500/15 flex items-center justify-center">
+              <svg className="w-7 h-7 text-gold-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+              </svg>
+            </div>
+            <h3 className="text-xl font-bold text-navy-900">Serwis tymczasowo niedostępny</h3>
+            <p className="text-sm text-[#4a5568] leading-relaxed">
+              Przepraszamy, aktualnie nie możemy przyjmować wiadomości e-mail. Prosimy o kontakt telefoniczny.
+            </p>
+            <a
+              href={`tel:${siteContact.phone.replace(/\s/g, "")}`}
+              className="text-lg font-bold text-gold-500 hover:text-gold-400 transition-colors"
+            >
+              {siteContact.phone}
+            </a>
+            <button
+              onClick={() => setShowServicePopup(false)}
+              className="mt-2 bg-navy-900 hover:bg-navy-800 text-cream-50 font-semibold px-8 py-3 rounded-lg transition-colors text-sm cursor-pointer"
+            >
+              Zamknij
+            </button>
+          </div>
+        </div>
+      )}
+      <form onSubmit={formik.handleSubmit} className="flex flex-col gap-5">
       <div className="grid sm:grid-cols-2 gap-5">
         <div>
           <label className="block text-xs font-semibold text-navy-900 mb-1.5">
@@ -162,10 +179,6 @@ export default function ContactForm() {
         )}
       </div>
 
-      {submitError && (
-        <p className="text-sm text-red-500">{submitError}</p>
-      )}
-
       <button
         type="submit"
         disabled={formik.isSubmitting}
@@ -173,6 +186,7 @@ export default function ContactForm() {
       >
         {c.form.submit}
       </button>
-    </form>
+      </form>
+    </>
   );
 }
