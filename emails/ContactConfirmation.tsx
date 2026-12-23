@@ -108,7 +108,7 @@ export default function ContactConfirmation({
               Kancelaria Radcy Prawnego Marzena Stanikowska
             </Text>
             <Text style={footerText}>
-              ul. Henryka Sienkiewicza 13/13C, 97-000 Piotrków Trybunalski
+              ul. Juliusza Słowackiego 11 lok. 1, 97-300 Piotrków Trybunalski
             </Text>
             <Text style={footerMuted}>
               Ta wiadomość została wygenerowana automatycznie w odpowiedzi na Twoje zgłoszenie.

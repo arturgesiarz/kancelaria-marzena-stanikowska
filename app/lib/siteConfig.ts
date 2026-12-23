@@ -4,9 +4,9 @@ export const contact = {
   email: "kancelaria@marzena-stanikowska.pl",
   emailHref: "mailto:kancelaria@marzena-stanikowska.pl",
   address: {
-    street: "ul. Henryka Sienkiewicza 13/13C",
-    city: "97-000 Piotrków Trybunalski",
-    mapsHref: "https://maps.app.goo.gl/UR3x8TxewbVkDTMY7",
+    street: "ul. Juliusza Słowackiego 11 lok. 1",
+    city: "97-300 Piotrków Trybunalski",
+    mapsHref: "https://maps.app.goo.gl/EnkjyyrKLjkQbBXf6",
   },
   hours: {
     weekdays: "Pon – Pt: 9:00 – 18:00",
