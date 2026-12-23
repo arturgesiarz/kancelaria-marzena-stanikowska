@@ -37,13 +37,13 @@ export default function Navbar() {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="flex items-center gap-3 shrink-0"
+            className="shrink-0"
         >
           <LogoBrand />
         </a>
 
         {/* Desktop nav links */}
-        <ul className="hidden lg:flex items-center gap-8">
+        <ul className="hidden lg:flex items-center gap-5 xl:gap-8">
           {navLinks.map((link) => (
             <li key={link.href}>
               <button
@@ -60,7 +60,7 @@ export default function Navbar() {
         <div className="hidden lg:flex items-center gap-5">
           <a
             href={contact.phoneHref}
-            className="text-gold-500 text-sm font-medium hover:text-gold-400 transition-colors"
+            className="hidden xl:block text-gold-500 text-sm font-medium hover:text-gold-400 transition-colors"
           >
             {contact.phone}
           </a>

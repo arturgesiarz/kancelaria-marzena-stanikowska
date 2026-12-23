@@ -11,9 +11,7 @@ export default function Footer() {
         <div className="grid md:grid-cols-[2fr_1fr_1.5fr] gap-12">
           {/* Brand */}
           <div className="flex flex-col items-center md:items-start gap-5">
-            <div className="flex items-center gap-3">
-              <LogoBrand />
-            </div>
+            <LogoBrand />
             <p className="text-[#8ca3bc] text-sm leading-relaxed max-w-xs text-center md:text-left">
               {footer.description}
             </p>

@@ -47,11 +47,11 @@ export default function About() {
             <div className="relative">
               <div className="absolute inset-0 bg-gold-500/10 rounded-full blur-3xl scale-110" />
               <Image
-                src="/logo-full.png"
-                alt="Kancelaria Marzena Stanikowska – herb"
-                width={400}
-                height={400}
-                className="relative w-72 lg:w-96 h-auto object-contain drop-shadow-xl"
+                src="/logo.svg"
+                alt="Kancelaria Marzena Stanikowska – logo"
+                width={1316}
+                height={636}
+                className="relative w-full max-w-lg h-auto"
               />
             </div>
           </div>
